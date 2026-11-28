@@ -30,6 +30,7 @@
   analytics.init({ projectKey: 'hck_pk_OaSGgNG2X7BcBc621OkYtJFsIFsomwie', site: 'landing', requestBatching: false });
 </script>
 <script type="module" src="/ryanhudgeons/events.js?v=20261125a"></script>
+<script src="next.js?v=20261128a" defer></script>
 </head>
 <body>
 <main>
@@ -54,7 +55,7 @@
 <p>Up to six packs at once, 2 GB total (ten packs and 3 GB from version 1.1). Road trip? Add the regions you'll drive through and remove them afterwards.</p>
 <h2>Regions</h2>
 <p>Roads as of 2026-11-01. Fifty states and Washington, D.C.</p>
-<table>
+<table data-next="next-streets">
   <tr><th>Region</th><th class="states">States</th><th></th></tr>
   <tr><td><strong>New England</strong><br><span class="size">24 MB</span></td><td class="states">CT ME MA NH RI VT</td><td><a class="get" href="https://github.com/ryanhudgeons/radius/releases/download/streets-2026-11/new-england.radius" download>Download</a></td></tr>
   <tr><td><strong>Middle Atlantic</strong><br><span class="size">46 MB</span></td><td class="states">NJ NY PA</td><td><a class="get" href="https://github.com/ryanhudgeons/radius/releases/download/streets-2026-11/middle-atlantic.radius" download>Download</a></td></tr>
@@ -68,6 +69,11 @@
   <tr><td><strong>Pacific</strong><br><span class="size">26 MB</span></td><td class="states">AK HI OR WA</td><td><a class="get" href="https://github.com/ryanhudgeons/radius/releases/download/streets-2026-11/pacific.radius" download>Download</a></td></tr>
   <tr><td><strong>California</strong><br><span class="size">40 MB</span></td><td class="states">CA</td><td><a class="get" href="https://github.com/ryanhudgeons/radius/releases/download/streets-2026-11/california.radius" download>Download</a></td></tr>
 </table>
+<div class="panel" id="next-streets" role="status" hidden>
+<p><strong>Next, when <span data-pack>your pack</span> finishes downloading:</strong></p>
+<p>Open the <code>.radius</code> file from Safari's downloads or the Files app and choose <strong>Radius</strong> — or in Radius, Settings › Streets (Maps from version 1.1) › <em>Import a pack file</em>.</p>
+<p>Don't have Radius yet? <a href="https://apps.apple.com/app/id6829903464">Get it on the App Store</a>. On Android it is in closed testing: <a href="/testers/">help test it</a>.</p>
+</div>
 <details><summary>Checksums (SHA-256)</summary><table>
   <tr><td>new-england.radius</td><td><code>defd2a2834cef517fc399532fff812f30748e0bd8e5f9538762617e69e6be43d</code></td></tr>
   <tr><td>middle-atlantic.radius</td><td><code>87bd43096583c03224fd928a5f55eff125a831f92abb692d500dacedbd91584e</code></td></tr>
@@ -87,10 +93,18 @@
 
 <h2 id="hunting">Hunting maps</h2>
 <p>For Radius 1.1 and later. One file per state, starting with New Mexico. Land data as of 2026-11-08.</p>
-<table>
+<table data-next="next-hunting">
   <tr><th>State</th><th class="states"></th><th></th></tr>
   <tr><td><strong>New Mexico hunting</strong><br><span class="size">31 MB</span></td><td class="states">NM</td><td><a class="get" href="https://github.com/ryanhudgeons/radius/releases/download/land-2026-11/land-nm.radius" download>Download</a></td></tr>
 </table>
+<div class="panel" id="next-hunting" role="status" hidden>
+<p><strong>Next, when <span data-pack>your pack</span> finishes downloading:</strong></p>
+<ol>
+  <li>Open the <code>.radius</code> file from your browser's downloads or the Files app and choose <strong>Radius</strong> — or in Radius, Settings › Maps › <em>Import a pack file</em>.</li>
+  <li>Turn <strong>Monitoring</strong> on. Once Radius has a GPS fix, the Land card on the Radius tab shows who manages the ground you're on and your hunting unit.</li>
+</ol>
+<p>Don't have Radius yet? <a href="https://apps.apple.com/app/id6829903464">Get it on the App Store</a>. On Android it is in closed testing: <a href="/testers/">help test it</a>.</p>
+</div>
 <details><summary>Checksum (SHA-256)</summary><table>
   <tr><td>land-nm.radius</td><td><code>4f3b61f9ef73744532cf00f70b456288f75eaa077f0b1ade850af7ee7be402e2</code></td></tr>
 </table></details>
