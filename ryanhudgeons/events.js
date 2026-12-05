@@ -1,4 +1,4 @@
-// LJNA 2714 website: named events for App Store, tester and map-pack taps.
+// LJNA 2714 website: named events for App Store, tester, map-pack and email taps.
 // Each event carries its name and the app's name. Nothing else is added here.
 import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
 
@@ -13,10 +13,22 @@ const PLAY_TESTING = {
   'com.ljna2714.radius': 'radius',
 };
 
+function pageApp() {
+  const p = location.pathname;
+  if (p.startsWith('/ryanhudgeons/cctvcalc/')) return 'cctvcalc';
+  if (p.startsWith('/ryanhudgeons/cable-ledger/')) return 'cable-ledger';
+  if (p.startsWith('/ryanhudgeons/radius/')) return 'radius';
+  return 'site';
+}
+
 function eventFor(link) {
   let url;
   try { url = new URL(link.href); } catch { return null; }
   const path = url.pathname;
+  if (url.protocol === 'mailto:') {
+    // Only the event name and the page's app; never the address, subject or anything typed.
+    return decodeURIComponent(path).toLowerCase() === 'ryan@ljna2714.com' ? ['email_tap', pageApp()] : null;
+  }
   if (url.hostname === 'apps.apple.com') {
     if (url.searchParams.has('action')) return null; // "Rate it" links are not installs
     const id = path.split('/').pop();
