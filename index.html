@@ -24,7 +24,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/ryanhudgeons/style.css?v=20261122a">
+<link rel="stylesheet" href="/ryanhudgeons/style.css?v=20261226a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "LJNA 2714", "url": "https://ljna2714.com/", "logo": "https://ljna2714.com/ryanhudgeons/img/ljna-logo-static-1024.png", "email": "ryan@ljna2714.com", "description": "Field-built apps for low-voltage installers and field crews: CCTV Calc, Cable Ledger and Radius. Offline, no ads, one honest price. Free kids' apps that never collect a child's data. Arizona & New Mexico.", "founder": {"@type": "Person", "name": "Ryan Hudgeons", "url": "https://www.linkedin.com/in/ryan-hudgeons-0b0163263/"}, "sameAs": ["https://www.youtube.com/@ljna2714", "https://www.linkedin.com/company/ljna2714/", "https://www.facebook.com/profile.php?id=61596454557942", "https://x.com/ljna2714", "https://www.tiktok.com/@ljna2714", "https://www.instagram.com/ljna2714/", "https://www.threads.com/@ljna2714"]}</script>
 <script type="module">
   import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
@@ -63,6 +63,7 @@
         <a class="btn" href="https://apps.apple.com/app/id6829903464">Get Radius on the App Store</a>
         <a class="btn" href="https://apps.apple.com/us/app/paw-pairs-flip-find/id6819164000">Get Paw Pairs on the App Store</a>
       </span>
+      <a class="btn ghost" href="#in-real-3d">Watch the 3D films</a>
       <a class="btn ghost" href="#apps">See all apps</a>
       <a class="btn ghost" href="/pricing/">See pricing</a>
       <a class="btn ghost" href="mailto:ryan@ljna2714.com">Get in touch</a>
@@ -107,6 +108,51 @@
     </div>
   </div>
   </div>
+</section>
+
+<section class="block filmsec" aria-labelledby="in-real-3d">
+<div class="wrap">
+  <h2 id="in-real-3d">Coming soon: New Mexico in real 3D</h2>
+  <p class="lead">Hunting and fishing, unit by unit. These films are rendered 3D scenes made from real data: real terrain, with trees mapped by laser scan.</p>
+  <div class="films">
+    <article class="card film">
+      <div class="filmframe">
+        <video controls playsinline preload="none" width="720" height="1280" poster="/films/new-mexico-in-real-3d.jpg" aria-label="New Mexico in real 3D: a flight over Santa Fe Baldy, then a map of the state by hunting unit. No sound.">
+          <source src="/films/new-mexico-in-real-3d.mp4" type="video/mp4">
+          <a href="/films/new-mexico-in-real-3d.mp4">Watch the film</a>
+        </video>
+        <button type="button" class="filmplay" aria-label="Play New Mexico. In real 3D." hidden></button>
+      </div>
+      <h3>New Mexico. In real 3D.</h3>
+      <p class="filmmeta">0:20 · no sound</p>
+      <p>Santa Fe Baldy with snow and without, by day and at night, then the whole state by hunting unit.</p>
+    </article>
+    <article class="card film">
+      <div class="filmframe">
+        <video controls playsinline preload="none" width="720" height="1280" poster="/films/christmas-eve-over-new-mexico.jpg" aria-label="Christmas Eve over New Mexico: Santa's sleigh flies over real New Mexico mountains at night. With sound.">
+          <source src="/films/christmas-eve-over-new-mexico.mp4" type="video/mp4">
+          <a href="/films/christmas-eve-over-new-mexico.mp4">Watch the film</a>
+        </video>
+        <button type="button" class="filmplay" aria-label="Play Christmas Eve over New Mexico" hidden></button>
+      </div>
+      <h3>Christmas Eve over New Mexico</h3>
+      <p class="filmmeta">0:54 · with sound</p>
+      <p>Real New Mexico terrain, with snow where a satellite saw it on December 18. Santa, the sleigh and the deer are our own models.</p>
+    </article>
+    <article class="card film">
+      <div class="filmframe">
+        <video controls playsinline preload="none" width="720" height="1280" poster="/films/strawberry-canyon.jpg" aria-label="Strawberry Canyon, Zuni Mountains: a walk up the trail in 3D, with distance and climb shown on screen. No sound.">
+          <source src="/films/strawberry-canyon.mp4" type="video/mp4">
+          <a href="/films/strawberry-canyon.mp4">Watch the film</a>
+        </video>
+        <button type="button" class="filmplay" aria-label="Play Strawberry Canyon, Zuni Mountains" hidden></button>
+      </div>
+      <h3>Strawberry Canyon, Zuni Mountains</h3>
+      <p class="filmmeta">0:47 · no sound</p>
+      <p>2.2 miles one way, 388 feet of climb. The map is made from real data: an aerial photo from May 2024 and a laser scan flown from December 2016 to June 2017.</p>
+    </article>
+  </div>
+</div>
 </section>
 
 <section class="strip" aria-label="How we build">
@@ -469,6 +515,23 @@
   window.addEventListener('resize', measure);
   window.addEventListener('load', measure);
   measure();
+})();
+</script>
+<script>
+(function () { // Films (Dec 26, 2026): one clear play button on every device, and one film plays at a time.
+  var films = Array.prototype.slice.call(document.querySelectorAll('.filmframe video'));
+  films.forEach(function (v) {
+    var b = v.parentNode.querySelector('.filmplay');
+    v.controls = false; b.hidden = false; // without this script the browser's own controls show instead
+    b.addEventListener('click', function () {
+      var p = v.play(); v.focus();
+      if (p && p.catch) p.catch(function () { b.hidden = true; v.controls = true; });
+    });
+    v.addEventListener('play', function () {
+      b.hidden = true; v.controls = true;
+      films.forEach(function (o) { if (o !== v) o.pause(); });
+    });
+  });
 })();
 </script>
 </body>

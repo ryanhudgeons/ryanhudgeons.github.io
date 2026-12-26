@@ -422,3 +422,26 @@ nav.chipnav a:hover .navchip { opacity: 1; transform: translateY(-1px); }
 .heronotes { margin-top: 14px; }
 /* Phones: chip bars wrap to a second row like the home page, so every link shows without a sideways swipe. */
 @media (max-width: 719px) { .stickybar nav.chipnav { flex-wrap: wrap; overflow-x: visible; white-space: normal; gap: 4px 10px; } .stickybar nav.chipnav a { font-size: 0.9rem; } }
+/* Dec 26, 2026: films on the home page. Three across from tablets up; on phones one row to swipe,
+   with the edge of the next film showing. Films load only when someone presses play. */
+.filmsec.block { padding: 0 0 56px; }
+html.landing .filmsec [id] { scroll-margin-top: calc(var(--barh, 100px) + 16px); }
+.films { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card.film { padding: 12px 12px 18px; gap: 8px; }
+.film h3 { font-size: 1.15rem; line-height: 1.25; margin: 6px 6px 0; }
+.film p { margin: 0 6px; }
+.film .filmmeta { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; color: #86ddd3; }
+.filmframe { position: relative; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #000; }
+.filmframe video { display: block; width: 100%; height: 100%; }
+.filmplay { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 10px; background: none; cursor: pointer; }
+.filmplay[hidden] { display: none; }
+.filmplay::before { content: ""; box-sizing: border-box; position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; background: rgba(10, 11, 13, 0.78); border: 2px solid var(--teal); transition: background 0.2s ease; }
+.filmplay::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -13px 0 0 -8px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #fff; }
+.filmplay:hover::before { background: rgba(0, 90, 82, 0.9); }
+.filmplay:focus-visible { outline: 3px solid var(--teal); outline-offset: -5px; }
+@media (max-width: 719px) {
+  .filmsec.block { padding-bottom: 40px; }
+  .films { display: flex; gap: 12px; margin: 0 -16px; padding: 0 16px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .films::-webkit-scrollbar { display: none; }
+  .film { flex: 0 0 min(74vw, 300px); scroll-snap-align: start; }
+}
